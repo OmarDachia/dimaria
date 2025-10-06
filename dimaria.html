@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .yellow{
+            color: #ebae00;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <form>
+        <input type="text" id="input" oninput="filter_list()" placeholder="search..." />
+        </form>
+   </div>
+    <div class="list overflow-auto">
+        <ul class="list-group">
+        <li class="list-group-item">Elephant</li>
+        <li class="list-group-item">Kangaroo</li>
+        <li class="list-group-item">Monkey</li>
+        <li class="list-group-item">Snake</li>
+        <li class="list-group-item">Zebra</li>
+        <li class="list-group-item">Panda</li>
+        </ul>
+    </div>
+    <script>
+        let input = document.querySelector('#input');
+        let list = document.querySelector('.list .list-group').querySelectorAll('li');
+
+        function filter_list() {
+            let result = new RegExp(input.value, 'i');
+            list.forEach((item) => {
+                if (result.test(item.textContent)) {
+                    item.innerHTML = item.textContent.replace(result, '<b class="yellow">$&</b>');
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Filter- HTML, CSS and JS</title>
+        <style>
+            .yellow{
+                color: #ebae00;
+            }
+        </style>
+    </head>
+    <body>
+        <input type="text" id="filterInput" placeholder="Type to filter..." value="">
+        <ul id="stateList">
+            <li>Yobe</li>
+            <li>Borno</li>
+            <li>Adamawa</li>
+            <li>Bauchi</li>
+            <li>Gombe</li>
+            <li>Taraba</li>
+            <li>Kano</li>
+            <li>Jigawa</li>
+            <li>Kaduna</li>
+            <li>Katsina</li>
+        </ul>
+        <script>
+            const searchInput= document.getElementById('filterInput');
+            let stateList= document.querySelectorAll('#stateList li');
+            
+
+            searchInput.addEventListener('keyup',() => {
+                // const filterValue= searchInput.value.toLowerCase();
+                let result = new RegExp(searchInput.value, 'i');
+
+                stateList.forEach(state =>{
+                    const text = state.textContent.toLowerCase();
+                    // if(text.includes(searchInput.value.toLowerCase())){
+                    if(result.test(state.textContent)){
+                        state.innerHTML = state.textContent.replace(result, '<b class="yellow">$&</b>');
+                        state.style.display='block';
+                    }else{
+                        state.style.display='none'; 
+                    }
+
+                })
+                
+            });
+
+        </script>
+    </body>
+</html>
